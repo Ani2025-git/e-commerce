@@ -1,0 +1,1047 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MediLife — Trusted Online Pharmacy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fafcff;
+      color: #1A2C3E;
+    }
+
+    /* ========== OPENING TIME BANNER ========== */
+    .time-banner {
+      background: linear-gradient(135deg, #0F5C47, #1A7F62);
+      color: white;
+      text-align: center;
+      padding: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      position: relative;
+      z-index: 101;
+    }
+
+    .time-banner i {
+      margin-right: 8px;
+    }
+
+    .time-banner .close-time-banner {
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+
+    .time-banner .close-time-banner:hover {
+      opacity: 1;
+    }
+
+    /* ========== GLOBAL HEADER ========== */
+    .header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0 5%;
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #1A7F62, #0F5C47);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .logo i {
+      background: none;
+      color: #1A7F62;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #2C3E50;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: #1A7F62;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      background: #eff3f6;
+      padding: 6px 16px;
+      border-radius: 60px;
+    }
+
+    .user-info span {
+      font-weight: 500;
+      color: #1A7F62;
+    }
+
+    .logout-btn {
+      background: none;
+      border: none;
+      color: #c0392b;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 4px 8px;
+      border-radius: 30px;
+      transition: 0.2s;
+    }
+
+    .logout-btn:hover {
+      background: #fee2e2;
+    }
+
+    .login-header-btn {
+      background: #1A7F62;
+      color: white;
+      border: none;
+      padding: 8px 22px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .login-header-btn:hover {
+      background: #0f5c47;
+      transform: scale(0.97);
+    }
+
+    .cart-icon {
+      background: #f0f4f9;
+      padding: 8px 18px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      position: relative;
+    }
+
+    .cart-icon:hover {
+      background: #e6edf4;
+    }
+
+    /* ========== HERO SECTION ========== */
+    .hero-modern {
+      background: linear-gradient(120deg, #E9F5F0 0%, #FFFFFF 100%);
+      padding: 4rem 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 3rem;
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .badge {
+      background: #DCFCE7;
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #15803D;
+      margin-bottom: 1rem;
+    }
+
+    .hero-text h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      color: #5a6e7c;
+      max-width: 500px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat span:first-child {
+      font-weight: 800;
+      font-size: 1.8rem;
+      color: #1A7F62;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn-primary {
+      background: #1A7F62;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: #0f5c47;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #1A7F62;
+      border: 2px solid #1A7F62;
+      padding: 10px 26px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      background: #1A7F62;
+      color: white;
+    }
+
+    .hero-image img {
+      max-width: 100%;
+      border-radius: 32px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    /* ========== FEATURES SECTION ========== */
+    .features-section {
+      padding: 4rem 5%;
+      background: white;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 3rem;
+      color: #1A2C3E;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      padding: 2rem;
+      background: #f8fbfe;
+      border-radius: 28px;
+      transition: 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+    }
+
+    .feature-icon {
+      font-size: 2.5rem;
+      color: #1A7F62;
+      margin-bottom: 1rem;
+    }
+
+    /* ========== CATEGORY BANNERS ========== */
+    .category-section {
+      padding: 2rem 5%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .category-banners {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .category-banner {
+      background: linear-gradient(135deg, #1A7F62, #0F5C47);
+      border-radius: 28px;
+      padding: 2rem;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .category-banner:hover {
+      transform: scale(1.02);
+    }
+
+    .category-banner h3 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ========== SEARCH & FILTERS ========== */
+    .search-filter-section {
+      padding: 2rem 5% 0;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .search-wrapper {
+      background: white;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      padding: 0.4rem 0.4rem 0.4rem 1.5rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #E2EDF2;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-wrapper input {
+      flex: 1;
+      padding: 1rem 0.8rem;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 2rem;
+    }
+
+    .chip {
+      background: white;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid #DEE6ED;
+      transition: 0.2s;
+    }
+
+    .chip.active {
+      background: #1A7F62;
+      color: white;
+      border-color: #1A7F62;
+    }
+
+    /* Products Grid */
+    .products-grid {
+      padding: 1rem 5% 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      transition: 0.25s;
+      border: 1px solid #EFF3F8;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -12px rgba(26, 127, 98, 0.12);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+    }
+
+    .card-info {
+      padding: 1.5rem;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.5rem;
+    }
+
+    .price {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #1A7F62;
+    }
+
+    .add-btn {
+      background: #F0F6F3;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 60px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .add-btn:hover {
+      background: #1A7F62;
+      color: white;
+    }
+
+    /* ========== FLIPKART STYLE CART SIDEBAR ========== */
+    .cart-sidebar {
+      position: fixed;
+      top: 0;
+      right: -450px;
+      width: 450px;
+      max-width: 90%;
+      height: 100vh;
+      background: white;
+      box-shadow: -5px 0 30px rgba(0, 0, 0, 0.15);
+      z-index: 1000;
+      transition: right 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .cart-sidebar.open {
+      right: 0;
+    }
+
+    .cart-header-sidebar {
+      padding: 20px;
+      background: #1A7F62;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-header-sidebar h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+
+    .close-cart {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .cart-items-list-sidebar {
+      flex: 1;
+      overflow-y: auto;
+      padding: 15px;
+    }
+
+    .cart-item-sidebar {
+      display: flex;
+      gap: 15px;
+      padding: 15px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .cart-item-img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .cart-item-details-sidebar {
+      flex: 1;
+    }
+
+    .cart-item-title {
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .cart-item-price {
+      color: #1A7F62;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .cart-item-actions-sidebar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .qty-btn-sidebar {
+      background: #f0f4f9;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .remove-item-btn {
+      background: none;
+      border: none;
+      color: #ff6b6b;
+      cursor: pointer;
+      font-size: 0.8rem;
+      margin-left: 10px;
+    }
+
+    .cart-footer-sidebar {
+      padding: 20px;
+      border-top: 1px solid #e0e0e0;
+      background: #fafcff;
+    }
+
+    .cart-total-sidebar {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .checkout-btn {
+      background: #fb641b;
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .checkout-btn:hover {
+      background: #f85606;
+    }
+
+    .empty-cart-sidebar {
+      text-align: center;
+      padding: 40px;
+      color: #8aa0ae;
+    }
+
+    .cart-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+      display: none;
+    }
+
+    .cart-overlay.active {
+      display: block;
+    }
+
+    /* Newsletter */
+    .newsletter-section {
+      background: linear-gradient(135deg, #1A7F62, #0F5C47);
+      padding: 4rem 5%;
+      text-align: center;
+      color: white;
+    }
+
+    .newsletter-form {
+      display: flex;
+      max-width: 500px;
+      margin: 1.5rem auto 0;
+      gap: 1rem;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      padding: 14px 20px;
+      border-radius: 60px;
+      border: none;
+      font-size: 1rem;
+    }
+
+    .newsletter-form button {
+      background: #0a2540;
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    footer {
+      background: #1a2c3e;
+      color: #b0c4de;
+      padding: 3rem 5% 2rem;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .footer-links a {
+      color: #b0c4de;
+      text-decoration: none;
+    }
+
+    .toast-modern {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.85);
+      color: white;
+      padding: 12px 28px;
+      border-radius: 60px;
+      opacity: 0;
+      transition: 0.2s;
+      pointer-events: none;
+      z-index: 1200;
+      font-weight: 500;
+    }
+
+    @media (max-width: 780px) {
+      .hero-modern { flex-direction: column; text-align: center; }
+      .hero-stats { justify-content: center; }
+      .hero-text h1 { font-size: 2.2rem; }
+      .newsletter-form { flex-direction: column; }
+      .cart-sidebar { width: 100%; right: -100%; }
+      .time-banner { font-size: 0.7rem; padding: 8px; }
+      .time-banner .close-time-banner { right: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Opening Time Banner -->
+<div class="time-banner" id="timeBanner">
+  <i class="fas fa-clock"></i>
+  <span id="timeMessage">Loading store hours...</span>
+  <button class="close-time-banner" id="closeTimeBanner">&times;</button>
+</div>
+
+<div id="mainApp">
+  <header class="header">
+    <div class="nav-container">
+      <div class="logo"><i class="fas fa-leaf"></i> <span>MediLife</span></div>
+      <div class="nav-links">
+        <a href="#" id="homeNav" class="active">Home</a>
+        <a href="#" id="navMedicines">Medicines</a>
+        <a href="#" id="navWellness">Wellness</a>
+        <a href="#" id="navDevices">Devices</a>
+        <a href="#" id="navContact">Contact</a>
+        <div id="authSection"></div>
+        <div class="cart-icon" id="cartBtn">
+          <i class="fas fa-shopping-bag"></i>
+          <span id="cartCount">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-modern">
+    <div class="hero-text">
+      <div class="badge"><i class="fas fa-check-circle"></i> #1 Trusted Pharmacy in India</div>
+      <h1>Your Health,<br>Our Priority</h1>
+      <p>Get authentic medicines, wellness products, and healthcare devices delivered to your doorstep with free shipping on orders above ₹499.</p>
+      <div class="hero-stats">
+        <div class="stat"><span>50k+</span><br>Happy Customers</div>
+        <div class="stat"><span>15k+</span><br>Products</div>
+        <div class="stat"><span>98%</span><br>Delivery Success</div>
+      </div>
+      <div class="cta-buttons">
+        <button class="btn-primary" id="shopNowBtn">Shop Now →</button>
+        <button class="btn-outline" id="consultBtn">Free Consultation</button>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&w=500&h=400&fit=crop" alt="Pharmacy Delivery">
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features-section">
+    <h2 class="section-title">Why Choose MediLife?</h2>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon"><i class="fas fa-shield-alt"></i></div><h3>100% Authentic</h3><p>Directly sourced from licensed manufacturers</p></div>
+      <div class="feature-card"><div class="feature-icon"><i class="fas fa-truck-fast"></i></div><h3>Free Delivery</h3><p>Free shipping on orders above ₹499</p></div>
+      <div class="feature-card"><div class="feature-icon"><i class="fas fa-headset"></i></div><h3>24/7 Support</h3><p>Pharmacists available round the clock</p></div>
+      <div class="feature-card"><div class="feature-icon"><i class="fas fa-rupee-sign"></i></div><h3>Best Prices</h3><p>Guaranteed lowest prices</p></div>
+    </div>
+  </section>
+
+  <!-- Category Banners -->
+  <div class="category-section">
+    <div class="category-banners">
+      <div class="category-banner" data-category="medicine"><h3>💊 Medicines</h3><p>Prescription & OTC drugs</p><span>Shop Now →</span></div>
+      <div class="category-banner" data-category="wellness"><h3>🍃 Wellness</h3><p>Vitamins & supplements</p><span>Shop Now →</span></div>
+      <div class="category-banner" data-category="device"><h3>📟 Devices</h3><p>BP monitors & thermometers</p><span>Shop Now →</span></div>
+    </div>
+  </div>
+
+  <!-- Search & Filters -->
+  <div class="search-filter-section">
+    <div class="search-wrapper"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Search for Paracetamol, Vitamins, BP monitor..."></div>
+    <div class="filter-chips" id="filterGroup">
+      <div class="chip active" data-filter="all">All Products</div>
+      <div class="chip" data-filter="medicine">💊 Medicines</div>
+      <div class="chip" data-filter="wellness">🍃 Wellness</div>
+      <div class="chip" data-filter="device">📟 Devices</div>
+    </div>
+  </div>
+
+  <div class="products-grid" id="productsGrid"></div>
+
+  <!-- Newsletter -->
+  <section class="newsletter-section">
+    <h2>Stay Healthy, Stay Updated</h2>
+    <p>Subscribe to get health tips, exclusive offers, and medicine reminders</p>
+    <div class="newsletter-form"><input type="email" id="newsletterEmail" placeholder="Enter your email"><button id="subscribeBtn">Subscribe</button></div>
+  </section>
+
+  <footer>
+    <div class="footer-links"><a href="#">About Us</a><a href="#">Privacy Policy</a><a href="#">Terms</a><a href="#">FAQs</a></div>
+    <p><i class="fas fa-truck-medical"></i> Free shipping above ₹499 | 24/7 pharmacist support</p>
+    <p>© 2026 MediLife — Your Trusted Healthcare Partner</p>
+  </footer>
+</div>
+
+<!-- Flipkart Style Cart Sidebar -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header-sidebar">
+    <h3><i class="fas fa-shopping-bag"></i> My Cart</h3>
+    <button class="close-cart" id="closeCartSidebar">&times;</button>
+  </div>
+  <div class="cart-items-list-sidebar" id="cartItemsSidebar">
+    <div class="empty-cart-sidebar">Your cart is empty</div>
+  </div>
+  <div class="cart-footer-sidebar" id="cartFooterSidebar" style="display: none;">
+    <div class="cart-total-sidebar">
+      <span>Total Amount</span>
+      <span id="sidebarCartTotal">₹0</span>
+    </div>
+    <button class="checkout-btn" id="checkoutBtn">PLACE ORDER</button>
+  </div>
+</div>
+
+<div id="toastMessage" class="toast-modern">✨ Added to bag</div>
+
+<!-- Update Soon Modal -->
+<div id="updateModal" class="update-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); backdrop-filter:blur(6px); z-index:2000; justify-content:center; align-items:center;">
+  <div class="update-modal-content" style="background:white; border-radius:48px; padding:2.5rem; text-align:center; max-width:450px; width:90%;">
+    <i class="fas fa-tools" style="font-size:4rem; color:#f39c12;"></i>
+    <h3 style="font-size:1.8rem; margin-bottom:0.5rem;">🚧 Update Coming Soon!</h3>
+    <p style="color:#6c7f8e; margin-bottom:1.5rem;">Our payment gateway is under development. We'll notify you once it's ready!</p>
+    <button onclick="closeUpdateModal()" style="background:#1A7F62; color:white; border:none; padding:12px 28px; border-radius:40px; font-weight:600; cursor:pointer;">Got it, Thanks!</button>
+  </div>
+</div>
+
+<script>
+  // ==================== OPENING TIME MESSAGE ====================
+  function updateOpeningTimeMessage() {
+    const now = new Date();
+    const day = now.getDay(); // 0 = Sunday, 1 = Monday, ..., 6 = Saturday
+    const hours = now.getHours();
+    const minutes = now.getMinutes();
+    const currentTime = hours + minutes / 60;
+    
+    let message = "";
+    let isOpen = false;
+    
+    // Store hours: Monday to Saturday 9:00 AM - 9:00 PM, Sunday closed
+    if (day === 0) { // Sunday
+      isOpen = false;
+      message = "🔴 Closed on Sundays. We'll be back on Monday at 9:00 AM!";
+    } else if (day >= 1 && day <= 6) { // Monday to Saturday
+      if (currentTime >= 9 && currentTime < 21) {
+        isOpen = true;
+        const closingHour = 21;
+        const remainingHours = Math.floor(closingHour - currentTime);
+        const remainingMinutes = Math.floor((closingHour - currentTime) * 60);
+        if (remainingHours > 0) {
+          message = `🟢 We're OPEN! Closing at 9:00 PM (${remainingHours} hours ${remainingMinutes % 60} minutes left)`;
+        } else {
+          message = `🟢 We're OPEN! Closing soon at 9:00 PM`;
+        }
+      } else if (currentTime < 9) {
+        isOpen = false;
+        const openingHour = 9;
+        const hoursUntilOpen = Math.floor(openingHour - currentTime);
+        const minutesUntilOpen = Math.floor((openingHour - currentTime) * 60);
+        message = `⏰ Opens at 9:00 AM (in ${hoursUntilOpen} hours ${minutesUntilOpen % 60} minutes)`;
+      } else {
+        isOpen = false;
+        message = "🔴 Currently Closed. Opens tomorrow at 9:00 AM";
+      }
+    }
+    
+    // Add special note for emergency
+    if (!isOpen) {
+      message += " 📞 For emergency, call +91 98765 43210";
+    }
+    
+    const timeMessageSpan = document.getElementById("timeMessage");
+    if (timeMessageSpan) {
+      timeMessageSpan.innerHTML = `<i class="fas ${isOpen ? 'fa-store' : 'fa-clock'}"></i> ${message}`;
+    }
+  }
+  
+  // Update immediately and every minute
+  updateOpeningTimeMessage();
+  setInterval(updateOpeningTimeMessage, 60000);
+  
+  // Close banner functionality with localStorage
+  const closeBannerBtn = document.getElementById("closeTimeBanner");
+  const timeBanner = document.getElementById("timeBanner");
+  
+  // Check if user closed the banner before
+  if (localStorage.getItem("timeBannerClosed") === "true") {
+    timeBanner.style.display = "none";
+  }
+  
+  closeBannerBtn.addEventListener("click", () => {
+    timeBanner.style.display = "none";
+    localStorage.setItem("timeBannerClosed", "true");
+  });
+
+  // ==================== AUTHENTICATION ====================
+  const USERS_KEY = "medilife_users";
+  const CURRENT_USER_KEY = "medilife_current_user";
+
+  function getUsers() { return JSON.parse(localStorage.getItem(USERS_KEY) || "[]"); }
+  function getCurrentUser() { return JSON.parse(localStorage.getItem(CURRENT_USER_KEY) || "null"); }
+  function setCurrentUser(user) { localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(user)); }
+  
+  function logout() { localStorage.removeItem(CURRENT_USER_KEY); updateHeaderAuth(); loadUserCart(); renderProducts(); showToast("Logged out successfully"); }
+
+  function updateHeaderAuth() {
+    const authSection = document.getElementById("authSection");
+    const user = getCurrentUser();
+    if (user) {
+      authSection.innerHTML = `<div class="user-info"><i class="fas fa-user-circle"></i><span>${user.fullname?.split(" ")[0] || user.email?.split("@")[0]}</span><button id="headerLogoutBtn" class="logout-btn">Logout</button></div>`;
+      document.getElementById("headerLogoutBtn")?.addEventListener("click", () => logout());
+    } else {
+      authSection.innerHTML = `<a href="login.html" class="login-header-btn"><i class="fas fa-sign-in-alt"></i> Login</a>`;
+    }
+  }
+
+  // ==================== PRODUCTS ====================
+  const products = [
+    { id: 1, name: "Paracetamol 500mg", desc: "Fever & mild pain relief", price: 49, category: "medicine", img: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=210&fit=crop" },
+    { id: 2, name: "Vitamin C Complex", desc: "Immunity booster", price: 189, category: "wellness", img: "https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=400&h=210&fit=crop" },
+    { id: 3, name: "Digital Thermometer", desc: "Fast reading", price: 299, category: "device", img: "https://images.unsplash.com/photo-1576671081837-49000212a370?w=400&h=210&fit=crop" },
+    { id: 4, name: "Aloe Hand Sanitizer", desc: "500ml pump", price: 99, category: "wellness", img: "https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=400&h=210&fit=crop" },
+    { id: 5, name: "BP Monitor", desc: "Automatic", price: 1499, category: "device", img: "https://images.unsplash.com/photo-1628771065518-0d82f1938462?w=400&h=210&fit=crop" },
+    { id: 6, name: "First Aid Kit", desc: "27pcs emergency", price: 399, category: "wellness", img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=400&h=210&fit=crop" },
+    { id: 7, name: "Azithromycin", desc: "Antibiotic", price: 124, category: "medicine", img: "https://images.unsplash.com/photo-1585435557343-3b092031a7ec?w=400&h=210&fit=crop" },
+    { id: 8, name: "Omega-3 Fish Oil", desc: "Heart health", price: 549, category: "wellness", img: "https://images.unsplash.com/photo-1576671081837-49000212a370?w=400&h=210&fit=crop" },
+    { id: 9, name: "Nebulizer Machine", desc: "Respiratory care", price: 2299, category: "device", img: "https://images.unsplash.com/photo-1584515933487-779824d29309?w=400&h=210&fit=crop" }
+  ];
+
+  // Cart
+  let cart = [];
+  function getCartKey() { const u = getCurrentUser(); return u ? `cart_${u.id}` : null; }
+  function loadUserCart() { const key = getCartKey(); cart = key ? JSON.parse(localStorage.getItem(key) || "[]") : []; updateCartBadge(); renderCartSidebar(); }
+  function saveUserCart() { const key = getCartKey(); if (key) { localStorage.setItem(key, JSON.stringify(cart)); updateCartBadge(); renderCartSidebar(); } }
+  function updateCartBadge() { const total = cart.reduce((s,i)=>s+i.qty,0); document.getElementById("cartCount").innerText = total; }
+  function showToast(msg) { const t = document.getElementById("toastMessage"); t.innerText = msg; t.style.opacity = "1"; setTimeout(()=> t.style.opacity = "0", 1800); }
+  
+  function addToCart(pid) {
+    if (!getCurrentUser()) { showToast("Please login first"); window.location.href = "login.html"; return; }
+    const p = products.find(p=>p.id===pid);
+    if(!p) return;
+    const existing = cart.find(i=>i.id===pid);
+    if(existing) existing.qty++;
+    else cart.push({ id: p.id, name: p.name, price: p.price, qty: 1, img: p.img });
+    saveUserCart();
+    showToast(`✅ ${p.name} added to cart`);
+  }
+  
+  function updateCartQty(id, delta) {
+    const idx = cart.findIndex(i=>i.id===id);
+    if(idx!==-1){ cart[idx].qty+=delta; if(cart[idx].qty<=0) cart.splice(idx,1); saveUserCart(); }
+  }
+  function removeCartItem(id) { cart = cart.filter(i=>i.id!==id); saveUserCart(); }
+  function getCartTotal() { return cart.reduce((s,i)=>s+(i.price*i.qty),0); }
+
+  function renderCartSidebar() {
+    const container = document.getElementById("cartItemsSidebar");
+    const footer = document.getElementById("cartFooterSidebar");
+    const totalSpan = document.getElementById("sidebarCartTotal");
+    if(!container) return;
+    
+    if(cart.length === 0) {
+      container.innerHTML = "<div class='empty-cart-sidebar'><i class='fas fa-bag-shopping' style='font-size:3rem;opacity:0.5'></i><p style='margin-top:10px;'>Your cart is empty</p><p style='font-size:0.8rem;'>Add items to get started</p></div>";
+      footer.style.display = "none";
+      return;
+    }
+    
+    let html = "";
+    cart.forEach(item => {
+      html += `
+        <div class="cart-item-sidebar">
+          <img class="cart-item-img" src="${item.img}" alt="${item.name}">
+          <div class="cart-item-details-sidebar">
+            <div class="cart-item-title">${item.name}</div>
+            <div class="cart-item-price">₹${item.price}</div>
+            <div class="cart-item-actions-sidebar">
+              <button class="qty-btn-sidebar dec-qty" data-id="${item.id}">−</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn-sidebar inc-qty" data-id="${item.id}">+</button>
+              <button class="remove-item-btn" data-id="${item.id}">Remove</button>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+    container.innerHTML = html;
+    totalSpan.innerText = `₹${getCartTotal()}`;
+    footer.style.display = "block";
+    
+    document.querySelectorAll(".dec-qty").forEach(btn => btn.addEventListener("click", () => updateCartQty(parseInt(btn.dataset.id), -1)));
+    document.querySelectorAll(".inc-qty").forEach(btn => btn.addEventListener("click", () => updateCartQty(parseInt(btn.dataset.id), 1)));
+    document.querySelectorAll(".remove-item-btn").forEach(btn => btn.addEventListener("click", () => removeCartItem(parseInt(btn.dataset.id))));
+  }
+
+  // Cart Sidebar Toggle
+  function openCartSidebar() { document.getElementById("cartSidebar").classList.add("open"); document.getElementById("cartOverlay").classList.add("active"); }
+  function closeCartSidebar() { document.getElementById("cartSidebar").classList.remove("open"); document.getElementById("cartOverlay").classList.remove("active"); }
+  
+  function openUpdateModal() { document.getElementById("updateModal").style.display = "flex"; }
+  function closeUpdateModal() { document.getElementById("updateModal").style.display = "none"; }
+
+  // Product Rendering
+  let currentFilter = "all", currentSearch = "";
+  function renderProducts() {
+    const container = document.getElementById("productsGrid");
+    if(!container) return;
+    let filtered = [...products];
+    if(currentFilter!=="all") filtered = filtered.filter(p=>p.category===currentFilter);
+    if(currentSearch.trim()) { const s=currentSearch.toLowerCase(); filtered = filtered.filter(p=>p.name.toLowerCase().includes(s)||p.desc.toLowerCase().includes(s)); }
+    if(filtered.length===0) { container.innerHTML="<div style='grid-column:1/-1;text-align:center;padding:3rem;'>No products found 😞</div>"; return; }
+    container.innerHTML = filtered.map(p=>`
+      <div class="product-card" data-id="${p.id}">
+        <img class="card-img" src="${p.img}" alt="${p.name}" loading="lazy">
+        <div class="card-info"><h3>${p.name}</h3><p style="font-size:0.85rem;color:#5F7D95;">${p.desc}</p>
+        <div class="price-row"><span class="price">₹${p.price}</span><button class="add-btn" data-id="${p.id}"><i class="fas fa-plus"></i></button></div></div>
+      </div>
+    `).join('');
+    document.querySelectorAll(".add-btn").forEach(btn=>btn.addEventListener("click",(e)=>{ e.stopPropagation(); addToCart(parseInt(btn.dataset.id)); }));
+    document.querySelectorAll(".product-card").forEach(card=>card.addEventListener("click",(e)=>{ if(e.target.closest(".add-btn")) return; const p=products.find(p=>p.id==parseInt(card.dataset.id)); if(p) alert(`✨ ${p.name}\n${p.desc}\nPrice: ₹${p.price}`); }));
+  }
+
+  // Event Binding
+  function bindEvents() {
+    document.getElementById("searchInput")?.addEventListener("input", (e)=>{ currentSearch=e.target.value; renderProducts(); });
+    const chips = document.querySelectorAll("#filterGroup .chip");
+    chips.forEach(chip=>chip.addEventListener("click",()=>{ chips.forEach(c=>c.classList.remove("active")); chip.classList.add("active"); currentFilter=chip.dataset.filter; renderProducts(); }));
+    document.getElementById("shopNowBtn")?.addEventListener("click",()=>{ document.querySelector('.products-grid').scrollIntoView({behavior:'smooth'}); });
+    document.getElementById("consultBtn")?.addEventListener("click",()=>{ alert("📞 Call our expert pharmacist: +91 98765 43210\nAvailable 9 AM - 9 PM"); });
+    document.getElementById("subscribeBtn")?.addEventListener("click",()=>{ const email=document.getElementById("newsletterEmail").value; if(email) showToast("✅ Subscribed successfully!"); else showToast("Please enter email"); });
+    document.getElementById("cartBtn")?.addEventListener("click", openCartSidebar);
+    document.getElementById("closeCartSidebar")?.addEventListener("click", closeCartSidebar);
+    document.getElementById("cartOverlay")?.addEventListener("click", closeCartSidebar);
+    document.getElementById("checkoutBtn")?.addEventListener("click", () => { if(cart.length===0) showToast("Cart is empty"); else openUpdateModal(); });
+    document.querySelectorAll(".category-banner").forEach(b=>{ b.addEventListener("click",()=>{ const cat=b.dataset.category; const chip=Array.from(chips).find(c=>c.dataset.filter===cat); if(chip) chip.click(); }); });
+    document.getElementById("navMedicines")?.addEventListener("click",(e)=>{ e.preventDefault(); const c=Array.from(chips).find(c=>c.dataset.filter==="medicine"); if(c) c.click(); });
+    document.getElementById("navWellness")?.addEventListener("click",(e)=>{ e.preventDefault(); const c=Array.from(chips).find(c=>c.dataset.filter==="wellness"); if(c) c.click(); });
+    document.getElementById("navDevices")?.addEventListener("click",(e)=>{ e.preventDefault(); const c=Array.from(chips).find(c=>c.dataset.filter==="device"); if(c) c.click(); });
+    document.getElementById("homeNav")?.addEventListener("click",(e)=>{ e.preventDefault(); const c=Array.from(chips).find(c=>c.dataset.filter==="all"); if(c) c.click(); document.getElementById("searchInput").value=""; currentSearch=""; renderProducts(); window.scrollTo({top:0,behavior:'smooth'}); });
+    document.getElementById("navContact")?.addEventListener("click",(e)=>{ e.preventDefault(); alert("📞 +91 8045 678 910\n✉️ care@medilife.com\n🕐 Live chat: 9am - 9pm"); });
+  }
+
+  updateHeaderAuth();
+  bindEvents();
+  loadUserCart();
+  renderProducts();
+</script>
+</body>
+</html>
